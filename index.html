@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JadeAutoclave — Phase 03</title>
+  <title>JadeAutoclave — Phase 04</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -17,12 +17,12 @@
         <img src="assets/logo.svg" alt="JadeAutoclave emblem" class="brand-logo" width="48" height="48" />
         <div class="title-group">
           <h1>JadeAutoclave</h1>
-          <p class="subtitle">Imperial Terrace Gardens &middot; Phase 03 Branding</p>
+          <p class="subtitle">Imperial Terrace Gardens &middot; Phase 04 Main Menu</p>
         </div>
       </div>
       <div class="hud-badges" aria-label="Game status">
-        <span class="badge" id="hud-phase">Phase 03</span>
-        <span class="badge badge-jade" id="hud-status">Branding Ready</span>
+        <span class="badge" id="hud-phase">Phase 04</span>
+        <span class="badge badge-jade" id="hud-status">Main Menu</span>
       </div>
     </header>
 
@@ -30,6 +30,33 @@
       <canvas id="game-canvas" width="960" height="540" aria-label="JadeAutoclave 2D game canvas">
         Your browser does not support the HTML5 Canvas element.
       </canvas>
+
+      <section class="main-menu" id="main-menu" aria-label="Main Menu">
+        <div class="menu-card">
+          <img src="assets/logo.svg" alt="" class="menu-logo" width="76" height="76" />
+          <h2 class="menu-title">JadeAutoclave</h2>
+          <p class="menu-tagline">Sterilize sealed trays within safe pressure bands before the drifting fog obscures the terrace.</p>
+
+          <div class="menu-actions" id="menu-actions">
+            <button type="button" class="btn btn-primary" id="btn-play">Play</button>
+            <button type="button" class="btn btn-secondary" id="btn-settings">Settings</button>
+          </div>
+
+          <div class="settings-panel" id="settings-panel" hidden>
+            <h3>Settings</h3>
+            <label class="setting-row">
+              <span>Steam Audio</span>
+              <input type="checkbox" id="opt-audio" checked />
+            </label>
+            <label class="setting-row">
+              <span>Drifting Fog</span>
+              <input type="checkbox" id="opt-fog" checked />
+            </label>
+            <button type="button" class="btn btn-secondary" id="btn-back">Back</button>
+          </div>
+        </div>
+      </section>
+
       <div class="canvas-overlay" id="overlay-banner">
         <span>2D Terrace Environment Initialized</span>
       </div>

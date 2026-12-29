@@ -26,6 +26,9 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 assert.ok(html.includes('href="css/style.css"'), "index.html must link css/style.css");
 assert.ok(html.includes('src="assets/logo.svg"'), "index.html must display assets/logo.svg");
 assert.ok(html.includes('id="game-canvas"'), "index.html must contain #game-canvas");
+assert.ok(html.includes('id="main-menu"'), "index.html must contain #main-menu");
+assert.ok(html.includes('id="btn-play"'), "index.html must contain #btn-play");
+assert.ok(html.includes('id="btn-settings"'), "index.html must contain #btn-settings");
 
 const scriptOrder = ["js/config.js", "js/environment.js", "js/game.js", "js/main.js"];
 let lastIndex = -1;
