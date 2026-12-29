@@ -108,7 +108,88 @@ body {
 .badge-jade {
   border-color: rgba(94, 194, 166, 0.45);
   background: rgba(47, 125, 104, 0.25);
-  color: var(--jade-bright);
+  color: var(--jade-mist);
+}
+
+/* Dashboard HUD Bar */
+.dashboard-bar {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 20px;
+  background: linear-gradient(180deg, rgba(16, 33, 29, 0.95), rgba(11, 22, 20, 0.95));
+  border-bottom: 1px solid rgba(231, 201, 133, 0.14);
+}
+
+.dash-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 90px;
+}
+
+.dash-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dash-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--stone-muted);
+}
+
+.dash-value {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--jade-mist);
+  letter-spacing: 0.04em;
+}
+
+.meter-track {
+  position: relative;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(231, 201, 133, 0.22);
+  overflow: hidden;
+}
+
+.safe-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 35%;
+  width: 35%;
+  background: rgba(94, 194, 166, 0.25);
+  border-left: 1px solid rgba(140, 230, 201, 0.55);
+  border-right: 1px solid rgba(140, 230, 201, 0.55);
+}
+
+.meter-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.18s ease;
+}
+
+.meter-pressure {
+  background: linear-gradient(90deg, #2f7d68, #8ce6c9);
+}
+
+.meter-progress {
+  background: linear-gradient(90deg, #8f6a2f, #e7c985);
+}
+
+@media (max-width: 640px) {
+  .dashboard-bar {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
 }
 
 .canvas-frame {

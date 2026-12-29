@@ -13,7 +13,24 @@
       this.lastTime = 0;
       this.rafId = null;
 
+      // Dashboard state
+      this.score = 0;
+      this.pressure = 0.5;
+      this.level = 1;
+      this.traysDone = 0;
+      this.traysTotal = 3;
+      this.elapsed = 0;
+
+      this.hud = {
+        score: document.getElementById("hud-score"),
+        pressure: document.getElementById("hud-pressure"),
+        pressureFill: document.getElementById("pressure-fill"),
+        level: document.getElementById("hud-level"),
+        progressFill: document.getElementById("level-progress-fill"),
+      };
+
       this.configureCanvasScale();
+      this.updateDashboard();
       window.addEventListener("resize", () => this.configureCanvasScale());
     }
 
@@ -44,7 +61,24 @@
     }
 
     update(dt) {
+      this.elapsed += dt;
       this.environment.update(dt);
+      // Gentle idle pressure drift within safe band for Phase 05 dashboard preview
+      this.pressure = 0.52 + Math.sin(this.elapsed * 0.9) * 0.12;
+      this.updateDashboard();
+    }
+
+    updateDashboard() {
+      const pct = Math.round(Math.max(0, Math.min(1, this.pressure)) * 100);
+      const progressPct = Math.round((this.traysDone / this.traysTotal) * 100);
+
+      if (this.hud.score) this.hud.score.textContent = String(this.score);
+      if (this.hud.pressure) this.hud.pressure.textContent = `${pct}%`;
+      if (this.hud.pressureFill) this.hud.pressureFill.style.width = `${pct}%`;
+      if (this.hud.level) {
+        this.hud.level.textContent = `Level ${this.level} · ${this.traysDone}/${this.traysTotal} Trays`;
+      }
+      if (this.hud.progressFill) this.hud.progressFill.style.width = `${progressPct}%`;
     }
 
     render() {

@@ -29,6 +29,11 @@ assert.ok(html.includes('id="game-canvas"'), "index.html must contain #game-canv
 assert.ok(html.includes('id="main-menu"'), "index.html must contain #main-menu");
 assert.ok(html.includes('id="btn-play"'), "index.html must contain #btn-play");
 assert.ok(html.includes('id="btn-settings"'), "index.html must contain #btn-settings");
+assert.ok(html.includes('id="hud-score"'), "index.html must contain #hud-score");
+assert.ok(html.includes('id="hud-pressure"'), "index.html must contain #hud-pressure");
+assert.ok(html.includes('id="pressure-fill"'), "index.html must contain #pressure-fill");
+assert.ok(html.includes('id="hud-level"'), "index.html must contain #hud-level");
+assert.ok(html.includes('id="level-progress-fill"'), "index.html must contain #level-progress-fill");
 
 const scriptOrder = ["js/config.js", "js/environment.js", "js/game.js", "js/main.js"];
 let lastIndex = -1;
