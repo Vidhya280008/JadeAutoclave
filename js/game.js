@@ -10,6 +10,7 @@
       this.ctx = canvas.getContext("2d");
       this.environment = new window.TerraceEnvironment(WIDTH, HEIGHT);
       this.platforms = new window.PlatformManager();
+      this.valves = new window.ValveSystem();
       this.player = new window.Player(220, 396, WIDTH);
       this.running = false;
       this.lastTime = 0;
@@ -34,6 +35,18 @@
       this.configureCanvasScale();
       this.updateDashboard();
       window.addEventListener("resize", () => this.configureCanvasScale());
+      window.addEventListener("keydown", (e) => {
+        if (this.running && e.key.toLowerCase() === "e") {
+          this.valves.toggleNearest(this.player.x, this.player.y);
+        }
+      });
+      this.canvas.addEventListener("click", (e) => {
+        if (!this.running) return;
+        const rect = this.canvas.getBoundingClientRect();
+        const cx = ((e.clientX - rect.left) / rect.width) * WIDTH;
+        const cy = ((e.clientY - rect.top) / rect.height) * HEIGHT;
+        this.valves.toggleAtPoint(cx, cy);
+      });
     }
 
     configureCanvasScale() {
@@ -74,8 +87,14 @@
         this.player.onGround = false;
       }
 
-      // Gentle idle pressure drift within safe band for dashboard preview
-      this.pressure = 0.52 + Math.sin(this.elapsed * 0.9) * 0.12;
+      const valveDelta = this.valves.update(dt);
+      const { safeMin, safeMax } = window.JadeConfig.PRESSURE_BAND;
+
+      // Apply steam valve pressure delta with gentle ambient drift
+      this.pressure = Math.max(0.05, Math.min(0.98, this.pressure + valveDelta));
+      if (this.pressure >= safeMin && this.pressure <= safeMax) {
+        this.score += Math.round(dt * 12);
+      }
       this.updateDashboard();
     }
 
@@ -96,6 +115,7 @@
       this.ctx.clearRect(0, 0, WIDTH, HEIGHT);
       this.environment.render(this.ctx);
       this.platforms.render(this.ctx);
+      this.valves.render(this.ctx, this.player);
       this.player.render(this.ctx);
     }
   }

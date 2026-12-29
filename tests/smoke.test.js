@@ -12,6 +12,7 @@ const requiredFiles = [
   "js/config.js",
   "js/environment.js",
   "js/platforms.js",
+  "js/valves.js",
   "js/player.js",
   "js/game.js",
   "js/main.js",
@@ -37,7 +38,7 @@ assert.ok(html.includes('id="pressure-fill"'), "index.html must contain #pressur
 assert.ok(html.includes('id="hud-level"'), "index.html must contain #hud-level");
 assert.ok(html.includes('id="level-progress-fill"'), "index.html must contain #level-progress-fill");
 
-const scriptOrder = ["js/config.js", "js/environment.js", "js/platforms.js", "js/player.js", "js/game.js", "js/main.js"];
+const scriptOrder = ["js/config.js", "js/environment.js", "js/platforms.js", "js/valves.js", "js/player.js", "js/game.js", "js/main.js"];
 let lastIndex = -1;
 for (const script of scriptOrder) {
   const idx = html.indexOf(`src="${script}"`);
