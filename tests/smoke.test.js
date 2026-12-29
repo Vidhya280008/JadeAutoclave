@@ -7,6 +7,7 @@ const root = path.resolve(__dirname, "..");
 
 const requiredFiles = [
   "index.html",
+  "assets/logo.svg",
   "css/style.css",
   "js/config.js",
   "js/environment.js",
@@ -20,9 +21,10 @@ for (const rel of requiredFiles) {
   assert.ok(fs.existsSync(fullPath), `Missing required file: ${rel}`);
 }
 
-// 2. Verify index.html links CSS, canvas, and JS scripts in load order
+// 2. Verify index.html links CSS, logo, canvas, and JS scripts in load order
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 assert.ok(html.includes('href="css/style.css"'), "index.html must link css/style.css");
+assert.ok(html.includes('src="assets/logo.svg"'), "index.html must display assets/logo.svg");
 assert.ok(html.includes('id="game-canvas"'), "index.html must contain #game-canvas");
 
 const scriptOrder = ["js/config.js", "js/environment.js", "js/game.js", "js/main.js"];

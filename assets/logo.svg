@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="JadeAutoclave Logo">
+  <defs>
+    <linearGradient id="jadeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8ce6c9" />
+      <stop offset="50%" stop-color="#3da388" />
+      <stop offset="100%" stop-color="#174d3e" />
+    </linearGradient>
+    <linearGradient id="brassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e7c985" />
+      <stop offset="100%" stop-color="#8f6a2f" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer brass seal ring -->
+  <circle cx="60" cy="60" r="54" fill="#10211d" stroke="url(#brassGrad)" stroke-width="4" />
+  <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(140, 230, 201, 0.35)" stroke-width="1.5" stroke-dasharray="6 4" />
+
+  <!-- Autoclave dome silhouette -->
+  <path d="M36 78 V52 C36 37 47 28 60 28 C73 28 84 37 84 52 V78 Z" fill="url(#jadeGrad)" stroke="url(#brassGrad)" stroke-width="2.5" />
+
+  <!-- Steam valve crossbars -->
+  <line x1="60" y1="20" x2="60" y2="28" stroke="url(#brassGrad)" stroke-width="3.5" stroke-linecap="round" />
+  <line x1="48" y1="20" x2="72" y2="20" stroke="url(#brassGrad)" stroke-width="3.5" stroke-linecap="round" />
+
+  <!-- Center jade tablet seal -->
+  <rect x="49" y="45" width="22" height="28" rx="4" fill="#0f231e" stroke="#8ce6c9" stroke-width="2" />
+  <circle cx="60" cy="59" r="5" fill="#8ce6c9" />
+
+  <!-- Base tray bar -->
+  <rect x="30" y="78" width="60" height="7" rx="3.5" fill="url(#brassGrad)" />
+</svg>
