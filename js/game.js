@@ -9,6 +9,7 @@
       this.canvas = canvas;
       this.ctx = canvas.getContext("2d");
       this.environment = new window.TerraceEnvironment(WIDTH, HEIGHT);
+      this.platforms = new window.PlatformManager();
       this.player = new window.Player(220, 396, WIDTH);
       this.running = false;
       this.lastTime = 0;
@@ -64,7 +65,15 @@
     update(dt) {
       this.elapsed += dt;
       this.environment.update(dt);
+      this.platforms.update(dt);
+
+      const prevY = this.player.y;
       this.player.update(dt);
+      const landedOnPlatform = this.platforms.resolvePlayerCollision(this.player, prevY);
+      if (!landedOnPlatform && this.player.y < this.player.groundY) {
+        this.player.onGround = false;
+      }
+
       // Gentle idle pressure drift within safe band for dashboard preview
       this.pressure = 0.52 + Math.sin(this.elapsed * 0.9) * 0.12;
       this.updateDashboard();
@@ -86,6 +95,7 @@
     render() {
       this.ctx.clearRect(0, 0, WIDTH, HEIGHT);
       this.environment.render(this.ctx);
+      this.platforms.render(this.ctx);
       this.player.render(this.ctx);
     }
   }
