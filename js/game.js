@@ -9,6 +9,7 @@
       this.canvas = canvas;
       this.ctx = canvas.getContext("2d");
       this.environment = new window.TerraceEnvironment(WIDTH, HEIGHT);
+      this.player = new window.Player(220, 396, WIDTH);
       this.running = false;
       this.lastTime = 0;
       this.rafId = null;
@@ -63,7 +64,8 @@
     update(dt) {
       this.elapsed += dt;
       this.environment.update(dt);
-      // Gentle idle pressure drift within safe band for Phase 05 dashboard preview
+      this.player.update(dt);
+      // Gentle idle pressure drift within safe band for dashboard preview
       this.pressure = 0.52 + Math.sin(this.elapsed * 0.9) * 0.12;
       this.updateDashboard();
     }
@@ -84,6 +86,7 @@
     render() {
       this.ctx.clearRect(0, 0, WIDTH, HEIGHT);
       this.environment.render(this.ctx);
+      this.player.render(this.ctx);
     }
   }
 
