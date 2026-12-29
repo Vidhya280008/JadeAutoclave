@@ -11,6 +11,7 @@
       this.environment = new window.TerraceEnvironment(WIDTH, HEIGHT);
       this.platforms = new window.PlatformManager();
       this.valves = new window.ValveSystem();
+      this.autoclave = new window.AutoclaveSystem(WIDTH * 0.5, 396);
       this.player = new window.Player(220, 396, WIDTH);
       this.running = false;
       this.lastTime = 0;
@@ -88,11 +89,13 @@
       }
 
       const valveDelta = this.valves.update(dt);
-      const { safeMin, safeMax } = window.JadeConfig.PRESSURE_BAND;
-
-      // Apply steam valve pressure delta with gentle ambient drift
       this.pressure = Math.max(0.05, Math.min(0.98, this.pressure + valveDelta));
-      if (this.pressure >= safeMin && this.pressure <= safeMax) {
+      const result = this.autoclave.update(dt, this.pressure);
+      this.traysDone = this.autoclave.completedCount;
+      this.traysTotal = this.autoclave.totalCount;
+      if (result.completedTray) {
+        this.score += 150;
+      } else if (result.inSafeBand && this.traysDone < this.traysTotal) {
         this.score += Math.round(dt * 12);
       }
       this.updateDashboard();
@@ -115,6 +118,7 @@
       this.ctx.clearRect(0, 0, WIDTH, HEIGHT);
       this.environment.render(this.ctx);
       this.platforms.render(this.ctx);
+      this.autoclave.render(this.ctx, this.pressure);
       this.valves.render(this.ctx, this.player);
       this.player.render(this.ctx);
     }
